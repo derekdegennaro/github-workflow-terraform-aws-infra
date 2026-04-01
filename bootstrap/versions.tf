@@ -11,6 +11,7 @@ terraform {
   # This bootstrap module intentionally uses local state.
   # After running `terraform apply`, migrate to S3 by adding:
   #
+
   backend "s3" {
     bucket         = "github-workflow-tf-tfstate-703210033355"
     key            = "bootstrap/terraform.tfstate"
@@ -18,6 +19,7 @@ terraform {
     dynamodb_table = "github-workflow-tf-tfstate-lock"
     encrypt        = true
   }
+
   #
   # Then run: terraform init -migrate-state
 }

@@ -20,11 +20,6 @@ variable "github_org" {
   type        = string
 }
 
-variable "github_repo" {
-  description = "GitHub repository name (without the org prefix)."
-  type        = string
-}
-
 variable "tags" {
   description = "Additional tags to apply to all resources."
   type        = map(string)

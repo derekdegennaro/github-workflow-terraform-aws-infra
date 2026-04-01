@@ -134,7 +134,9 @@ data "aws_iam_policy_document" "github_actions_assume_role" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_org}/${var.github_repo}:*"]
+      values = [
+        "repo:${var.github_org}/*"
+      ]
     }
   }
 }
@@ -174,6 +176,23 @@ data "aws_iam_policy_document" "github_actions_terraform" {
     ]
     resources = [aws_dynamodb_table.tfstate_lock.arn]
   }
+
+  statement {
+    sid    = "S3FullAccess"
+    effect = "Allow"
+    actions = [
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:DeleteObject",
+      "s3:ListBucket",
+      "s3:*"
+    ]
+    resources = [
+      "arn:aws:s3:::sample-s3-app*",
+      "arn:aws:s3:::sample-s3-app*/*"
+    ]
+  }
+
 }
 
 resource "aws_iam_role_policy" "github_actions_terraform" {
